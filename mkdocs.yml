@@ -95,6 +95,7 @@ nav:
       - Carga de trabalho: dados/carga-de-trabalho.md
       - Camada analítica: dados/camada-analitica.md
       - Camada semântica: dados/camada-semantica.md
+      - Trajetórias da UnB: dados/trajetorias.md
   - Pipeline:
       - Ingestão: pipeline/ingestao.md
       - Orquestração: pipeline/orquestracao.md
@@ -102,7 +103,7 @@ nav:
       - Desempenho: pipeline/desempenho.md
   - Consumo:
       - Painel: consumo/painel.md
-      - "ETL reverso: Pauta da coordenação": consumo/etl-reverso.md
+      - "ETL reverso (retirado)": consumo/etl-reverso.md
       - Governança e acesso: consumo/governanca.md
       - LGPD: governanca/lgpd.md
       - Catálogo e linhagem: governanca/catalogo-e-linhagem.md
@@ -116,6 +117,8 @@ nav:
       - "ADR-0005: Ingestão da E2": decisoes/0005-ingestao-e2.md
       - "ADR-0006: Camada analítica da E3": decisoes/0006-camada-analitica-observatorio-e3.md
       - "ADR-0007: Disponibilização da E4": decisoes/0007-disponibilizacao-e4.md
+      - "ADR-0008: Trajetórias da UnB e Inep": decisoes/0008-trajetorias-unb-e-comparacao-inep.md
+      - "ADR-0009: Retirar a Pauta da coordenação": decisoes/0009-retirar-pauta-coordenacao.md
   - Referência:
       - Diário de bordo: referencia/diario.md
       - Retrospectiva do ciclo de vida: referencia/retrospectiva.md

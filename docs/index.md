@@ -3,24 +3,39 @@ hide:
   - toc
 ---
 
-# Observatório de reservas da FCTE
+# Trajetórias Acadêmicas UnB
 
 <div class="project-hero" markdown>
 
 <span class="project-eyebrow">BD2 · FCTE/UnB · 2026.2 · Squad G2</span>
 
-## Como evoluíram, entre 2022.1 e 2026.1, as vagas reservadas publicadas para cada curso da FCTE nas disciplinas obrigatórias do currículo de referência de 2026.1?
+## Quanto tempo leva para se formar em cada curso da UnB, e quantos concluem? E quantos lugares a UnB guarda para as engenharias do Gama?
 
-Uma plataforma de dados que coleta as páginas públicas do SIGAA, guarda o histórico num banco transacional insert-only, leva as mudanças para um armazenamento analítico aberto e responde à pergunta num painel para o coordenador de curso.
+Uma plataforma de dados com duas frentes num só portal:
+
+- **Trajetórias de toda a UnB:** conclusão, evasão, troca de curso e tempo até formar, por curso, campus, departamento e cota, a partir dos Dados Abertos da UnB.
+- **Reservas da FCTE:** o histórico de vagas reservadas pelas turmas às cinco engenharias do Gama, do SIGAA ao painel.
 
 [Entender o projeto](projeto/visao-geral.md){ .md-button .md-button--primary }
+[Trajetórias da UnB](dados/trajetorias.md){ .md-button }
 [Ver as entregas](entregas/e1.md){ .md-button }
 [Abrir o painel](https://trajetorias-academicas-bd2-2026-2.github.io/Trajetorias-academicas/){ .md-button }
 [Código no GitHub](https://github.com/Trajetorias-Academicas-BD2-2026-2/Trajetorias-academicas){ .md-button }
 
 </div>
 
-## A resposta, em uma tabela
+## Trajetórias da UnB, em uma tabela
+
+A base tem 131.563 vínculos de quem entrou de 2010 a 2024, com a situação em 15/07/2024 (Dados Abertos da UnB). Para as taxas serem finais, a tabela usa quem entrou de 2010 a 2016, com 8 anos ou mais de UnB:
+
+| Escopo | Ingressantes | Se formaram | Saíram da UnB | Trocaram de curso | Mediana até formar |
+|---|---:|---:|---:|---:|---:|
+| UnB | 63.684 | 52,9% | 35,8% | 9,0% | 12 semestres |
+| Campus Gama | 2.429 | 56,1% | 27,9% | 9,8% | 14 semestres |
+
+Por curso, cota e forma de ingresso no [portal](https://trajetorias-academicas-bd2-2026-2.github.io/Trajetorias-academicas/); método em [Trajetórias da UnB](dados/trajetorias.md).
+
+## Reservas da FCTE, em uma tabela
 
 Vagas reservadas para cada curso nas obrigatórias do currículo de referência, primeiro e último semestre do recorte:
 
@@ -42,7 +57,7 @@ Vaga reservada **não é** vaga ocupada nem oferta total da turma: é o campo "V
 
     ---
 
-    PostgreSQL com 11 migrações, carga reprodutível de um lote público conferido por SHA-256, histórico insert-only e carga de trabalho caracterizada.
+    PostgreSQL com migrações versionadas (11 na E1), carga reprodutível de um lote público conferido por SHA-256, histórico insert-only e carga de trabalho caracterizada.
 
     [Entrega E1](entregas/e1.md)
 
@@ -58,7 +73,7 @@ Vaga reservada **não é** vaga ocupada nem oferta total da turma: é o campo "V
 
     ---
 
-    Esquema estrela em dbt com duas dimensões de variação lenta, 45 testes, grafo com retry e backfill, consulta otimizada pelo plano e painel.
+    Esquema estrela em dbt com duas dimensões de variação lenta, testes dbt (45 na E3, 72 hoje), grafo com retry e backfill, consulta otimizada pelo plano e painel.
 
     [Entrega E3](entregas/e3.md)
 
@@ -66,7 +81,7 @@ Vaga reservada **não é** vaga ocupada nem oferta total da turma: é o campo "V
 
     ---
 
-    Uma definição por métrica (MetricFlow), ETL reverso para a Pauta da coordenação, RLS por curso, LGPD, catálogo publicado e defesa.
+    Uma definição por métrica (MetricFlow), RLS por curso, LGPD, catálogo publicado e defesa. O ETL reverso da E4 foi retirado depois (ADR-0009).
 
     [Entrega E4](entregas/e4.md)
 
@@ -83,7 +98,8 @@ flowchart LR
     C --> F[dbt: staging, estrela, marts]
     F --> M[[Camada semântica<br/>MetricFlow]]
     M --> G[Painel]
-    M --> H[ETL reverso → Pauta da coordenação]
+    U[Dados Abertos da UnB<br/>SIGRA + SIGAA] --> T[(Trajetórias<br/>minimizadas)] --> F
+    M --> P2[Portal das trajetórias]
     F --> I[Busca vetorial]
 ```
 

@@ -1,6 +1,23 @@
 # Painel
 
-O painel está publicado em <https://trajetorias-academicas-bd2-2026-2.github.io/Trajetorias-academicas/> e, localmente, o serviço `dashboard` o serve em `http://localhost:8080`. O painel conta a resposta à pergunta da E1 como uma **história em sete cenas**, que se revelam com a rolagem. O texto é para qualquer pessoa, sem termo técnico.
+O portal está publicado em <https://trajetorias-academicas-bd2-2026-2.github.io/Trajetorias-academicas/>. Localmente, o serviço `dashboard` o serve em `http://localhost:8080`, com duas partes:
+
+- **Início (`/`): trajetórias de toda a UnB, contadas como história.** Nove cenas que se revelam com a rolagem:
+    1. **Uma turma de 100 calouros** cai na tela.
+    2. **Oito anos depois**, cada calouro vira capelo (colou grau), livro (ainda estuda), setas (trocou de curso) ou porta (deixou a UnB), com contadores. Dá para trocar entre a UnB e cada campus.
+    3. **A espera pelo diploma**: distribuição do tempo até formar, com um controle deslizante e o canudo marcando o semestre. Só 35 em cada 100 formados terminam em até 10 semestres.
+    4. **A série ano a ano**.
+    5. **As cotas** em fileiras de capelos.
+    6. **O ranking de cursos**: mais colam grau, mais saem, diploma mais rápido e mais demorado.
+    7. **Fora da UnB**: a UnB contra as outras federais e o Brasil, pelo Inep, por área e coorte, com fileiras de capelos (concluíram, no prazo, desistiram). A página de cada curso também compara com o mesmo curso no país.
+    8. **Os quatro campi**.
+    9. **A busca** pelo seu curso.
+    - Busca por curso, departamento ou campus.
+    - Página de cada curso, campus e unidade, com tabela de todos os cursos.
+    - Ver [Trajetórias da UnB](../dados/trajetorias.md).
+- **FCTE · Reservas (`/fcte.html`): a história das reservas**, descrita nesta página.
+
+O header é o mesmo nas duas. A história conta a resposta à pergunta da E1 em **sete cenas**, que se revelam com a rolagem. O texto é para qualquer pessoa, sem termo técnico.
 
 ![Painel do observatório, todas as cenas](../assets/painel.png)
 
@@ -27,7 +44,7 @@ A metáfora central é a **cadeira de sala de aula**. Uma vaga reservada vira "u
 | 4 · Semestre a semestre | Linha do tempo por curso, com um ponto que percorre os nove semestres e o aviso da mudança de registro em 2023/2 | `mart_observatorio` |
 | 5 · Quem guarda os lugares | Quanto de cada curso vem da FCTE, da Matemática e da Física | `mart_disciplina_semestre` |
 | 6 · O que ficou de fora | Cada matéria obrigatória como um retângulo: colorido se guardou lugar alguma vez, cinza se nunca (169 de 254) | `mart_cobertura_curriculo` |
-| 7 · Explore o seu curso | Três números do curso, as matérias que mais ganharam e perderam lugares, e as turmas com 50 lugares ou mais para conferir | marts + `operations.alertas_reserva` |
+| 7 · Explore o seu curso | Três números do curso, as matérias que mais ganharam e perderam lugares, e as turmas com 50 lugares ou mais para conferir | `metricas_oficiais` |
 | Rodapé | De onde vêm os números, o que eles não dizem e quando foram atualizados | `metricas_freshness` |
 
 ## Uso
@@ -54,7 +71,7 @@ A página tenta a API e, se não houver servidor, lê o arquivo. Nada de banco o
 
 ## De onde vêm os números
 
-Os números de topo de cada cena (lugares guardados, turmas, parte de fora da FCTE, cobertura do currículo) vêm de `analytics.metricas_oficiais`, gerada pela [camada semântica](../dados/camada-semantica.md). O painel não recalcula métrica. A lista "Vale conferir" mostra os mesmos itens enviados à [Pauta da coordenação](etl-reverso.md). O rodapé traz a definição oficial de cada número, lida do mesmo YAML. Localmente, o painel conecta com o papel `painel`, que não tem acesso ao OLTP.
+Os números de topo de cada cena (lugares guardados, turmas, parte de fora da FCTE, cobertura do currículo) vêm de `analytics.metricas_oficiais`, gerada pela [camada semântica](../dados/camada-semantica.md). O painel não recalcula métrica. A lista "Vale conferir" traz as matérias com 50 lugares ou mais no último semestre, lidas das mesmas métricas oficiais. Até a E4 ela espelhava a Pauta da coordenação, retirada pelo [ADR-0009](../decisoes/0009-retirar-pauta-coordenacao.md). O rodapé traz a definição oficial de cada número, lida do mesmo YAML. Localmente, o painel conecta com o papel `painel`, que não tem acesso ao OLTP.
 
 ## Implementação
 

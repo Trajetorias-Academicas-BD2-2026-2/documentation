@@ -1,5 +1,27 @@
 # Histórico
 
+## 2.2 — 30/11/2026 (trajetórias de toda a UnB, Inep; Pauta retirada)
+
+- **Defesa de 02/12:** roteiro e perguntas atualizados; slides em PDF no repositório do código.
+- **Diário:** semana 16 registrada e semana 17 criada para a defesa.
+- **Catálogo e linhagem:** cobrem as trajetórias e o Inep.
+- **Planilha de acompanhamento:** versão 2.0, com o projeto real; o link quebrado em `referencias/README.md` foi corrigido.
+
+- **ETL reverso retirado (ADR-0009):** a Pauta da coordenação mandava itens sobre semestres encerrados, sem oferta prevista para comparar. A página "ETL reverso" passa a explicar a retirada, e as páginas de arquitetura, painel, governança, camada semântica, qualidade, modelo OLTP (V017) e defesa foram atualizadas.
+
+- O projeto volta ao escopo original, Trajetórias Acadêmicas UnB, e mantém as reservas da FCTE como uma seção do portal.
+- **Novas páginas:**
+  - Trajetórias da UnB;
+  - ADR-0008.
+- **Páginas atualizadas:**
+  - capa, com o card das trajetórias;
+  - arquitetura, modelo OLTP (V012–V016) e painel, agora portal com busca;
+  - LGPD, com a seção de dados de estudantes;
+  - portfólio de ADRs e índice de ADRs.
+- **Correções de páginas desatualizadas:**
+  - `operations.alertas_reserva` (removida na V013) saiu da arquitetura e do painel;
+  - a contagem de migrações foi atualizada.
+
 ## 2.1 — 18/11/2026 (E4)
 
 - **Novas páginas:**

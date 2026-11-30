@@ -1,16 +1,18 @@
 # Portfólio de decisões (ADRs) e revisão dos gatilhos
 
-Cinco decisões vigentes, uma por estágio do ciclo de vida, e duas substituídas. Na E4 relemos **cada gatilho de revisão** para saber se disparou durante o semestre e o que foi feito.
+Sete decisões vigentes (uma delas, a 0007, com a Decisão 3 substituída) e duas substituídas. O ADR-0008 (30/11) amplia o projeto para as trajetórias de toda a UnB. Na E4 relemos **cada gatilho de revisão** para saber se disparou durante o semestre e o que foi feito.
 
 | ADR | Estágio | Decisão | Status |
 |---|---|---|---|
-| [0003](../decisoes/0003-reservas-por-curso-e-curriculo-versionado.md) | Geração/armazenamento (E1) | Turmas e reservas por curso insert-only; currículo versionado; referência fixa em 2026.1 | Aceito |
-| [0004](../decisoes/0004-coleta-publica-versionada.md) | Geração (E1) | Carga a partir de lote versionado conferido por SHA-256 | Aceito |
-| [0005](../decisoes/0005-ingestao-e2.md) | Ingestão (E2) | Lote idempotente por partição + CDC por outbox; Delta Lake | Aceito (revisado na E4) |
-| [0006](../decisoes/0006-camada-analitica-observatorio-e3.md) | Transformação (E3) | Estrela em dbt, fato por turma × curso, script + cron | Aceito |
-| [0007](../decisoes/0007-disponibilizacao-e4.md) | Disponibilização (E4) | Camada semântica MetricFlow, cópia por arquivo, ETL reverso por API com fila | Aceito |
-| [0001](../decisoes/0001-modelagem-fonte-origem.md) | E1 | Oferta insert-only para medir lotação | **Substituído** pelo 0003 |
-| [0002](../decisoes/0002-extracao-via-navegador-real.md) | E1 | Raspar o SIGAA com navegador a cada carga | **Substituído** pelo 0004 |
+| [0003](0003-reservas-por-curso-e-curriculo-versionado.md) | Geração/armazenamento (E1) | Turmas e reservas por curso insert-only; currículo versionado; referência fixa em 2026.1 | Aceito |
+| [0004](0004-coleta-publica-versionada.md) | Geração (E1) | Carga a partir de lote versionado conferido por SHA-256 | Aceito |
+| [0005](0005-ingestao-e2.md) | Ingestão (E2) | Lote idempotente por partição + CDC por outbox; Delta Lake | Aceito (revisado na E4) |
+| [0006](0006-camada-analitica-observatorio-e3.md) | Transformação (E3) | Estrela em dbt, fato por turma × curso, script + cron | Aceito |
+| [0007](0007-disponibilizacao-e4.md) | Disponibilização (E4) | Camada semântica MetricFlow, cópia por arquivo, ETL reverso por API com fila | Aceito; Decisão 3 substituída pelo 0009 |
+| [0008](0008-trajetorias-unb-e-comparacao-inep.md) | Geração a disponibilização | Trajetórias de toda a UnB (Dados Abertos), minimizadas na coleta, supressão k = 10, comparação com o Inep | Aceito |
+| [0009](0009-retirar-pauta-coordenacao.md) | Disponibilização | Retirar o ETL reverso para a Pauta: itens sobre semestres encerrados, sem oferta prevista para comparar | Aceito |
+| [0001](0001-modelagem-fonte-origem.md) | E1 | Oferta insert-only para medir lotação | **Substituído** pelo 0003 |
+| [0002](0002-extracao-via-navegador-real.md) | E1 | Raspar o SIGAA com navegador a cada carga | **Substituído** pelo 0004 |
 
 ## Gatilhos: disparou?
 

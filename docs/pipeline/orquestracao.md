@@ -14,7 +14,7 @@ flowchart LR
 
 1. `dbt source freshness`;
 2. `dbt build` (snapshot SCD, modelos, testes);
-3. ETL reverso.
+3. camada semântica (`metricas_oficiais`).
 
 - **Ordem:** cada etapa roda com `--no-deps`, então quem manda é o script, não o Compose.
 - **Retry:** uma etapa repete até `RETRIES` vezes (padrão 3), esperando `BACKOFF`, 2×`BACKOFF`… segundos.

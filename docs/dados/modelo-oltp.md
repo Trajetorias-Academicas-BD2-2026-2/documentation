@@ -1,6 +1,6 @@
 # Modelo OLTP
 
-Esquema `public` do PostgreSQL 16, criado por 11 migrações versionadas em [`db/migrations/`](https://github.com/Trajetorias-Academicas-BD2-2026-2/Trajetorias-academicas/tree/main/db/migrations). Elas são aplicadas em ordem por `db/migrate.sh`, cada uma numa transação, com controle em `schema_migrations`. Qualquer erro de SQL interrompe a subida.
+Esquema `public` do PostgreSQL 16 (reservas da FCTE) e esquema `trajetoria` (trajetórias de toda a UnB, ver [Trajetórias](trajetorias.md)), criados por 16 migrações versionadas em [`db/migrations/`](https://github.com/Trajetorias-Academicas-BD2-2026-2/Trajetorias-academicas/tree/main/db/migrations). Elas são aplicadas em ordem por `db/migrate.sh`, cada uma numa transação, com controle em `schema_migrations`. Qualquer erro de SQL interrompe a subida.
 
 ```mermaid
 erDiagram
@@ -96,3 +96,9 @@ Todos com fuso (`TIMESTAMPTZ`). Um teste garante que `coletado_em` nunca é post
 | V009 | Schema `ml` com pgvector |
 | V010 | CDC sobre as tabelas reais (`reserva_vaga`, `disciplina`, `curriculo_componente`) |
 | V011 | Remove índice idêntico à chave primária de `reserva_vaga` |
+| V012 | Papéis com privilégio mínimo, RLS por curso e recorte de coluna (E4) |
+| V013 | Fila de envio do ETL reverso (`operations.envio_pauta`); remove `alertas_reserva` |
+| V014 | Descarte de dado pessoal por pseudonimização (LGPD) |
+| V015 | Schema `trajetoria`: cursos da UnB e vínculos insert-only por lote (ADR-0008) |
+| V016 | Microdado das trajetórias e views de staging fora do alcance do consumo |
+| V017 | Retira a fila do ETL reverso e o papel `etl_reverso` (ADR-0009) |

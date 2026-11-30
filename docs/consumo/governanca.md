@@ -11,7 +11,6 @@ Papéis criados na [V012](https://github.com/Trajetorias-Academicas-BD2-2026-2/T
 | Papel | Vê | Não vê |
 |---|---|---|
 | `painel` | toda a camada de consumo (`analytics`) | nada do OLTP (`public`) |
-| `etl_reverso` | métricas e marts; escreve só a fila `operations.envio_pauta` | não altera a camada analítica |
 | `coord_soft`, `coord_elet` (`coordenador`) | **só as linhas do próprio curso** (RLS) | outros cursos, OLTP |
 | `auditor_lgpd` | `docente.id`, `turma_docente` | **a coluna `docente.nome`** (dado pessoal) |
 

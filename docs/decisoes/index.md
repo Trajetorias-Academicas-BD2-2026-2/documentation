@@ -11,6 +11,8 @@ Um ADR registra uma decisão com contexto, alternativas, medição e consequênc
 | [ADR-0005](0005-ingestao-e2.md) | Lote idempotente por partição e CDC por outbox transacional | E2 | Aceito |
 | [ADR-0006](0006-camada-analitica-observatorio-e3.md) | Esquema estrela em dbt, fato por turma e curso, orquestrado por script com cron | E3 | Aceito |
 | [ADR-0007](0007-disponibilizacao-e4.md) | Camada semântica MetricFlow, cópia por arquivo, ETL reverso por API com fila de envio | E4 | Aceito |
+| [ADR-0008](0008-trajetorias-unb-e-comparacao-inep.md) | Trajetórias de toda a UnB (Dados Abertos), minimizadas na coleta, supressão k = 10, comparação com o Inep | Ampliação | Aceito |
+| [ADR-0009](0009-retirar-pauta-coordenacao.md) | Retirar o ETL reverso para a Pauta da coordenação (substitui a Decisão 3 do ADR-0007) | Revisão | Aceito |
 
 Os ADR-0001 e 0002 foram substituídos antes da carga real e ficam como registro. A releitura de cada gatilho de revisão na E4 (disparou? o que foi feito?) está no [portfólio](portfolio.md).
 
