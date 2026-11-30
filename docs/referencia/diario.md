@@ -13,6 +13,7 @@ Registro semanal da Squad: o que foi medido, o que surpreendeu, o que foi decidi
 | 13 · **E3** | 03/11 a 09/11 | Observatório publicado. A revisão de 17/11 acrescentou SCD, backfill real, retry com o banco derrubado e o EXPLAIN de 5.721 para 188 buffers | [semana-13](https://github.com/Trajetorias-Academicas-BD2-2026-2/Trajetorias-academicas/blob/main/docs/diario/semana-13.md) |
 | 14 | 10/11 a 16/11 | Camada vetorial na main; roteiro da E3 | [semana-14](https://github.com/Trajetorias-Academicas-BD2-2026-2/Trajetorias-academicas/blob/main/docs/diario/semana-14.md) |
 | 15 | 17/11 a 23/11 | Revisão de E1–E3; painel no Pages; E4: semântica, Pauta, RLS, LGPD (achou nomes de docente no Delta) | [semana-15](https://github.com/Trajetorias-Academicas-BD2-2026-2/Trajetorias-academicas/blob/main/docs/diario/semana-15.md) |
-| 16 · **E4** | 24/11 | Entrega e defesa (registro após a defesa) | [semana-16](https://github.com/Trajetorias-Academicas-BD2-2026-2/Trajetorias-academicas/blob/main/docs/diario/semana-16.md) |
+| 16 | 24/11 a 30/11 | Defesa adiada para 02/12. Volta às trajetórias de toda a UnB (128.842 trajetórias reais), comparação com o Inep (UnB forma 47,8%, contra 42,1% nas federais), Pauta retirada (ADR-0009), portal como história em nove cenas | [semana-16](https://github.com/Trajetorias-Academicas-BD2-2026-2/Trajetorias-academicas/blob/main/docs/diario/semana-16.md) |
+| 17 · **E4** | 01/12 a 07/12 | Defesa final em 02/12 (registro após a defesa) | [semana-17](https://github.com/Trajetorias-Academicas-BD2-2026-2/Trajetorias-academicas/blob/main/docs/diario/semana-17.md) |
 
 A [retrospectiva do ciclo de vida](retrospectiva.md) fecha o diário.

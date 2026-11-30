@@ -19,7 +19,7 @@ São 23 verificações sobre o OLTP. A lista por grupo está em [E1](../entregas
 
 ## 2. Camada analítica: testes dbt
 
-Rodam dentro do `dbt build`. Resultado atual: `PASS=57 WARN=1 ERROR=0` (58 nós).
+Rodam dentro do `dbt build`. Resultado atual: `PASS=95 WARN=1 ERROR=0` (96 nós, com 72 testes; na tag `e3` eram 58 nós e 45 testes). Os testes das trajetórias e do Inep (supressão, contas, volume, tempo, cursos excluídos, comparação) estão em [Trajetórias da UnB](../dados/trajetorias.md).
 
 | Tipo | Testes |
 |---|---|
@@ -47,7 +47,8 @@ docker compose --profile test run --rm analytics-tests
 | SLA: mart até 24 h atrás da origem | 0 h |
 | SCD: uma versão corrente por disciplina | 0 problemas |
 | integridade fato → `dim_semestre` | 0 órfãs |
-| ETL reverso populado | 113 |
+| camada semântica: métricas oficiais gravadas | 8 métricas, 820 valores |
+| trajetórias: supressão de grupos com menos de 10 | 0 grupos expostos |
 
 ## Reprocessar sem duplicar
 

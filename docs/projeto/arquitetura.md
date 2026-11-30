@@ -9,7 +9,8 @@ flowchart TB
     end
     subgraph oltp[Sistema de origem]
         L --> LD[loader<br/>confere checksum e recorte]
-        M[migrate<br/>V001–V011] --> PG
+        M[migrate<br/>V001–V016] --> PG
+        U[Dados Abertos da UnB<br/>SIGRA + SIGAA] --> UL[Lote minimizado<br/>data/trajetorias_unb_2025-06-17] --> LD
         LD --> PG[(PostgreSQL 16<br/>schema public<br/>insert-only)]
         PG --> OB[(e2_cdc_outbox)]
     end
@@ -23,7 +24,6 @@ flowchart TB
     end
     subgraph consumo[Consumo]
         AN --> P[Painel :8080]
-        AN --> R[ETL reverso<br/>operations.alertas_reserva]
         AN --> V[Camada vetorial<br/>pgvector, opcional]
     end
 ```
@@ -32,11 +32,11 @@ flowchart TB
 |---|---|---|
 | `db` | PostgreSQL 16 com pgvector | [Modelo OLTP](../dados/modelo-oltp.md) |
 | `migrate` | Aplica `db/migrations/V*.sql` em ordem, cada uma numa transação | [Modelo OLTP](../dados/modelo-oltp.md) |
-| `loader` | Confere o lote por SHA-256, valida o recorte e carrega numa transação | [Fonte e coleta](../dados/fonte-e-coleta.md) |
+| `loader` | Confere os lotes por SHA-256 (reservas e trajetórias), valida e carrega cada um numa transação | [Fonte e coleta](../dados/fonte-e-coleta.md), [Trajetórias](../dados/trajetorias.md) |
 | `e2-batch`, `e2-cdc` | Lote para Parquet/Delta e consumidor da outbox (perfil `e2`) | [Ingestão](../pipeline/ingestao.md) |
-| `analytics` | `dbt source freshness`, `dbt build`, ETL reverso | [Camada analítica](../dados/camada-analitica.md) |
-| `dashboard` | Painel do observatório | [Painel](../consumo/painel.md) |
-| `tests`, `analytics-tests`, `ml`, `ml-tests` | Testes de dados e camada vetorial (perfis `test` e `ml`) | [Qualidade](../pipeline/qualidade.md) |
+| `analytics` | `dbt source freshness`, `dbt build`, camada semântica | [Camada analítica](../dados/camada-analitica.md) |
+| `dashboard` | Portal: trajetórias de toda a UnB (`/`) e história das reservas da FCTE (`/fcte.html`) | [Painel](../consumo/painel.md), [Trajetórias](../dados/trajetorias.md) |
+| `tests`, `analytics-tests`, `acesso-tests`, `ml`, `ml-tests` | Testes de dados, de acesso e camada vetorial (perfis `test` e `ml`) | [Qualidade](../pipeline/qualidade.md) |
 
 ## Escolhas que definem a arquitetura
 

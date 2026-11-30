@@ -1,29 +1,19 @@
-# ETL reverso: a Pauta da coordenação
+# ETL reverso (retirado)
 
-O dado tratado volta para um sistema onde alguém age. A **Pauta da coordenação** ([`coordenacao/`](https://github.com/Trajetorias-Academicas-BD2-2026-2/Trajetorias-academicas/blob/main/coordenacao/app.py)) é um sistema separado do warehouse, com banco próprio. O coordenador abre a pauta antes da reunião de negociação de vagas com cada departamento, confere cada item e o marca como revisado.
+A E4 entregou um ETL reverso para a **Pauta da coordenação**:
 
-![Pauta da coordenação, curso de Eletrônica](../assets/pauta.png)
+- um serviço próprio, na porta 8090;
+- uma fila de envio com `Idempotency-Key`;
+- 206 itens a revisar antes da negociação de vagas.
 
-## O que chega à pauta
+Ele foi demonstrado na tag `e4`: destino fora do ar sem derrubar o pipeline, e reenvio sem duplicar ([evidência](https://github.com/Trajetorias-Academicas-BD2-2026-2/Trajetorias-academicas/blob/main/docs/evidencias/e4-etl-reverso.txt)).
 
-Os itens são montados a partir das [métricas oficiais](../dados/camada-semantica.md):
+**Em 30/11/2026 a Squad o retirou** ([ADR-0009](../decisoes/0009-retirar-pauta-coordenacao.md)):
 
-| Tipo | Regra | Itens | O que o coordenador faz |
-|---|---|---:|---|
-| Confirmar reserva grande | a matéria guardou 50 lugares ou mais no último semestre | 23 | confirma com o departamento se a reserva é real |
-| Negociar lugar para o curso | obrigatória que nunca guardou lugar de 2022 a 2026 | 169 | negocia com o departamento indicado |
-| Entender a queda | lugares caíram pela metade ou mais de 2022 para 2025 | 14 | pergunta ao departamento o que mudou |
+- **Itens sobre o passado:** todo item era sobre um semestre já encerrado (até 2026.1).
+- **Nada para comparar:** não existe fonte pública com a oferta prevista. Nenhum item apontava um desvio entre o previsto e o ofertado, nem levava a uma ação.
+- **Custo sem valor:** manter um serviço, um papel de banco e uma fila só para cumprir o checklist contradizia o próprio critério da E4, que é um sistema onde alguém age.
 
-## Entrega garantida, sem duplicar
+**O que ficou:** a lista "Vale conferir" do [painel](painel.md), com as matérias de 50 lugares ou mais no último semestre, lida das métricas oficiais.
 
-`analytics/etl_reverso.py` grava cada item numa fila de envio (`operations.envio_pauta`) e só marca "enviado" depois de a Pauta confirmar. Cada envio leva um `Idempotency-Key` com a versão do conteúdo, e a Pauta faz upsert.
-
-Demonstração ([evidência](https://github.com/Trajetorias-Academicas-BD2-2026-2/Trajetorias-academicas/blob/main/docs/evidencias/e4-etl-reverso.txt)):
-
-1. **Pauta fora do ar:** 206 itens ficam pendentes, com o erro registrado. O pipeline **não falha**.
-2. **A Pauta volta:** a próxima execução entrega os 206.
-3. **Nova execução sem mudança:** nada é reenviado.
-4. **Reenvio forçado da mesma versão:** o destino responde "já existia" 206 vezes e continua com 206 itens.
-5. **O coordenador** marca um item como revisado.
-
-**Opção nula:** `analytics/exportar_pauta_csv.py` gera os mesmos itens como CSV por curso (`saida/pauta_<curso>.csv`). Ficou como saída paralela. A comparação está no [ADR-0007](../decisoes/0007-disponibilizacao-e4.md): o CSV não guarda o que o coordenador já revisou.
+**Quando volta:** se surgir uma fonte de oferta planejada, como as vagas previstas para o semestre seguinte, via LAI ou pela coordenação. Aí, sim, faz sentido um item do tipo "previsto × ofertado".

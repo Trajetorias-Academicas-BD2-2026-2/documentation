@@ -24,8 +24,7 @@ flowchart LR
     C[(mart_cobertura_curriculo)] --> MF
     MF -->|analytics/semantica.py| O[(analytics.metricas_oficiais)]
     O --> P[Painel]
-    O --> E[ETL reverso → Pauta]
-    O --> CSV[CSV da pauta]
+    O --> J[Cópia publicada<br/>observatorio.json]
 ```
 
 `analytics/semantica.py` pede os valores ao MetricFlow (`mf query`) e grava `analytics.metricas_oficiais` numa transação: 820 valores, por curso × semestre, por disciplina e por departamento. Nenhum consumidor recalcula métrica.
@@ -37,9 +36,8 @@ flowchart LR
 1. o MetricFlow calculando agora;
 2. a tabela oficial;
 3. o mart da E3, um caminho SQL independente;
-4. a API do painel;
-5. a Pauta da coordenação.
+4. a API do painel, inclusive a lista "Vale conferir".
 
-Resultado: **586 valores, 0 divergências**. Uma "correção manual" provocada, de 3.816 para 3.900, é pega pelo teste, que sai com código 1 ([evidência](https://github.com/Trajetorias-Academicas-BD2-2026-2/Trajetorias-academicas/blob/main/docs/evidencias/e4-consistencia.txt)).
+Resultado atual: **558 valores, 0 divergências**. Na E4 eram 586, porque a Pauta da coordenação também entrava na comparação; ela foi retirada pelo [ADR-0009](../decisoes/0009-retirar-pauta-coordenacao.md). Uma "correção manual" provocada, de 3.816 para 3.900, é pega pelo teste, que sai com código 1 ([evidência](https://github.com/Trajetorias-Academicas-BD2-2026-2/Trajetorias-academicas/blob/main/docs/evidencias/e4-consistencia.txt)).
 
 Decisão e medições no [ADR-0007](../decisoes/0007-disponibilizacao-e4.md).
